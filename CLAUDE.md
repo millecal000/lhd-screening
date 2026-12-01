@@ -14,6 +14,9 @@
   `findings/` (F-###), `future-work/` (FW-###, the backlog), active plans directly
   in `docs/plans/`, finished ones in `completed-plans/`. Move files with `git mv`
   and update the folder `README.md` indexes and links.
+- One-off analysis/investigation scripts are **not committed**: keep them in
+  `C:\Users\clmill00\fork-lhd-screening\lhd-staging\investigations\` (outside
+  the repo; see its `README.md`). Findings and their data CSVs go in the repo.
 
 ## Environment (uv)
 - Python **3.10** (`.python-version`), packages locked in **`uv.lock`** (committed).
@@ -45,13 +48,15 @@
 | --- | --- |
 | Index of plans, findings and future work | `docs/plans/README.md` |
 | Active plan: NLDI/TNM failures and resetting affected dams | `docs/plans/uv-run-2-plan.md` |
-| Findings (F-001 CSV blow-up, F-002 DEMs in degrees, F-003 Kenny CSV vs archive) | `docs/plans/findings/` |
+| Active plan: check the full uv run against `D:\lhd-nwm` | `docs/plans/uv-vs-conda-full-run-validation.md` |
+| Findings (F-001 CSV blow-up, F-002 DEMs in degrees, F-003 Kenny CSV vs archive, F-004 uv vs conda inputs) | `docs/plans/findings/` |
 | Future work (FW-001 point selection, FW-002 deferred fixes) | `docs/plans/future-work/` |
 | How the full rebuild was run | `docs/plans/completed-plans/full-rebuild-windows-runbook.md` |
 | Nov 2026 uv full rebuild (PC) | `C:\Users\clmill00\fork-lhd-screening\lhd-staging\full-rebuild` (its `dams.csv` is the corrupted 48.9 GB file: don't use) |
 | uv smoke test, watershed 030300 | `...\lhd-staging\parquet-smoke` (49 of 67 dams ok) |
-| Conda-era results (July 2026) | `D:\lhd-nwm` (external drive); compare against its `wsp_result.json` files |
-| Older heights (June 2026, earlier picker code) | `data/full_lhd_website.archivedkenney.csv` (not like-for-like with uv; see F-003) |
+| Conda-era results (July 2026) | `D:\lhd-nwm` (external drive); compare against its `wsp_result.json` files. Copy of watershed 030300: `C:\Users\clmill00\fork-lhd-screening\huc6_030300` |
+| Older heights (June 2026, picker code of commits `1d310d2a`/`1c3c5f29`) | `data/full_lhd_website.archivedkenney.csv` (not like-for-like with uv; see F-003) |
+| Local analysis scripts (F-003, F-004) and their outputs | `C:\Users\clmill00\fork-lhd-screening\lhd-staging\investigations\` (not in git) |
 
 ## Current state (Dec 2026)
 - A full Parquet run finished on the second computer
@@ -66,6 +71,14 @@
   3. DEMs in EPSG:4269 (degrees): `screening/wsp.py` treats degrees as metres,
      so the downstream point falls on the dam cell (dam 5012: 0.26 ft vs NID 11 ft; F-002).
   4. 835 dams without `Reach_ID`; aggregate/danger-range failures only print `WARN`.
+- What we know about uv vs conda (watershed 030300 only):
+  - Kenny's CSV differs from `D:\lhd-nwm` only in ΔWSE, because his June
+    batches used older picker code (F-003).
+  - With the code held fixed, uv matches the conda archive's ΔWSE within 1 cm
+    for 37 of 47 dams. The large changes come from single-reach flowlines in
+    the archive and one DEM-grid shift (dam 3694); DEM compression (zstd) is
+    lossless (F-004).
+  - Next: the full-run comparison in `docs/plans/uv-vs-conda-full-run-validation.md`.
 - Normal statuses (not bugs): `negative_delta_wse`, `insufficient_dem_coverage`,
   `no_comid`, `no_flowline`.
 

@@ -76,6 +76,7 @@ Then:
 | Plan | Status | Started | Notes |
 | --- | --- | --- | --- |
 | [uv-run-2-plan.md](uv-run-2-plan.md) | Draft 4, not yet approved | November 2026 | Retries for NLDI/TNM failures and a reset of the 5,806 affected dams. Its section 3 (a UTF-8 CSV helper) is superseded by the Parquet switch. |
+| [uv-vs-conda-full-run-validation.md](uv-vs-conda-full-run-validation.md) | Draft, not yet approved | 2026-12-01 | Compare the full uv run with `D:\lhd-nwm` and explain every difference; follows [F-004](findings/F-004-uv-vs-conda-inputs-030300.md). |
 | [lhd-dem-storage-plan.md](lhd-dem-storage-plan.md) | Not yet sorted | | To be filed by Caleb. |
 
 ## Indexes

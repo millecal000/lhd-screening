@@ -6,7 +6,7 @@
 | **Found** | 2026-11-19 to 2026-12-01, comparing results in watershed 030300 |
 | **Affects** | Which conda-era data to use as the baseline when checking the uv results |
 | **Data** | [data/F-003-june-picker-vs-kenny-030300.csv](data/F-003-june-picker-vs-kenny-030300.csv) (55 dams) |
-| **Related** | [F-002 DEMs in degrees](F-002-dems-in-degrees.md), [FW-001 point selection](../future-work/FW-001-point-selection.md) |
+| **Related** | [F-002 DEMs in degrees](F-002-dems-in-degrees.md), [F-004 uv vs conda inputs](F-004-uv-vs-conda-inputs-030300.md), [FW-001 point selection](../future-work/FW-001-point-selection.md) |
 
 ## Contents
 

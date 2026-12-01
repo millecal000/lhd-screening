@@ -1,0 +1,56 @@
+dam,dem_crs_epsg,dem_crs_same,dem_res_uv,dem_res_archive,dem_grid_same,dem_dtype_uv,dem_dtype_archive,dem_compress_uv,dem_compress_archive,dem_mb_uv,dem_mb_archive,dem_max_abs_diff_m,dem_frac_cells_differ,dem_nodata_same,flow_segments_uv,flow_segments_archive,flow_max_distance_m,status_uv,dwse_uv_m,height_uv_ft,status_archive,dwse_archive_m,height_archive_ft,category,dwse_abs_diff_current_m,height_abs_diff_ft,dwse_abs_diff_1d310d2a_m,dwse_abs_diff_1c3c5f29_m
+3597,4269,True,3.0869e-05,3.0869e-05,True,float32,float32,zstd,zstd,1.49,1.49,0.0907,0.9666,True,1,1,0.0,ok,0.0408,0.62,ok,0.0428,0.63,"B: same grid, elevations differ > 5 cm",0.002,0.01,0.0404,0.0006
+3601,26917,True,0.999969988,0.999700861,False,float32,float32,zstd,zstd,19.58,3.5,,,,3,1,,ok,2.8758,9.83,ok,4.7489,15.98,D: different flowline (and DEM extent),1.8731,6.15,0.0547,0.079
+3602,4269,True,3.0859e-05,3.0832e-05,False,float32,float32,zstd,zstd,2.13,0.25,,,,11,1,,ok,1.1197,3.74,negative_delta_wse,,,D: different flowline (and DEM extent),,,0.8789,0.9343
+3614,4269,True,3.085e-05,3.085e-05,True,float32,float32,zstd,zstd,0.82,0.82,0.6513,0.9944,True,1,1,0.0,negative_delta_wse,,,ok,4.0095,13.44,"B: same grid, elevations differ > 5 cm",,,1.737,1.741
+3616,4269,True,3.0872e-05,3.087e-05,False,float32,float32,zstd,zstd,3.22,0.31,,,,4,1,,ok,1.4017,5.18,negative_delta_wse,,,D: different flowline (and DEM extent),,,2.3057,2.0948
+3638,4269,True,3.0877e-05,3.086e-05,False,float32,float32,zstd,zstd,1.14,0.33,,,,4,1,,ok,2.1916,7.79,ok,2.0256,7.25,D: different flowline (and DEM extent),0.166,0.54,0.1739,0.1739
+3640,4269,True,3.0879e-05,3.0879e-05,True,float32,float32,zstd,zstd,1.67,1.67,0.2897,0.9962,True,1,1,0.0,ok,0.0295,0.47,ok,0.0233,0.44,"B: same grid, elevations differ > 5 cm",0.0062,0.03,0.0427,0.0406
+3694,26917,True,0.999861381,0.999863374,False,float32,float32,zstd,zstd,7.24,7.24,,,,1,1,0.0,ok,4.8001,16.53,ok,6.8445,23.24,"C: DEM grid shifted, same flowline",2.0444,6.71,0.0634,0.0762
+3695,26917,True,1.000027223,1.000024424,False,float32,float32,zstd,zstd,20.15,20.21,,,,1,1,0.0,ok,0.0993,1.44,ok,0.2338,1.9,"C: DEM grid shifted, same flowline",0.1345,0.46,0.0014,0.018
+5009,4269,True,3.0863e-05,3.0843e-05,False,float32,float32,zstd,zstd,1.11,0.45,,,,4,1,,ok,2.9893,9.92,ok,0.2153,0.82,D: different flowline (and DEM extent),2.774,9.1,2.6129,2.6172
+5012,4269,True,3.0848e-05,3.0849e-05,True,float32,float32,zstd,zstd,1.39,1.39,0.1638,0.995,True,1,1,0.0,ok,0.0084,0.26,ok,0.0186,0.35,"B: same grid, elevations differ > 5 cm",0.0102,0.09,0.0094,0.0181
+5034,4269,True,3.0879e-05,3.0882e-05,False,float32,float32,zstd,zstd,1.39,0.51,,,,2,1,,negative_delta_wse,,,negative_delta_wse,,,D: different flowline (and DEM extent),,,0.2413,0.0605
+5448,26917,True,0.999969988,0.999700861,False,float32,float32,zstd,zstd,19.58,3.5,,,,3,1,,ok,1.4917,5.29,ok,4.7489,15.98,D: different flowline (and DEM extent),3.2572,10.69,0.3763,0.3776
+5458,4269,True,3.084e-05,3.084e-05,True,float32,float32,zstd,zstd,0.92,0.92,0.0021,0.3622,True,1,1,0.19,ok,0.0122,0.23,ok,0.0123,0.23,"A: same grid, elevations differ <= 5 cm",0.0001,0.0,0.9844,0.9846
+5469,4269,True,3.0871e-05,3.0871e-05,True,float32,float32,zstd,zstd,0.83,0.83,0.5148,0.9928,True,1,1,0.0,negative_delta_wse,,,negative_delta_wse,,,"B: same grid, elevations differ > 5 cm",,,0.0225,0.0022
+5472,4269,True,3.0859e-05,3.0832e-05,False,float32,float32,zstd,zstd,2.13,0.25,,,,11,1,,ok,5.6914,18.74,ok,4.5171,14.88,D: different flowline (and DEM extent),1.1743,3.86,0.8789,0.9343
+6325,4269,True,3.0889e-05,3.0889e-05,True,float32,float32,zstd,zstd,0.78,0.78,0.0904,0.9675,True,1,1,0.0,ok,0.4813,1.89,ok,0.2923,1.27,"B: same grid, elevations differ > 5 cm",0.189,0.62,0.1849,0.1907
+6326,4269,True,3.0872e-05,3.0872e-05,True,float32,float32,zstd,zstd,3.72,3.72,0.0045,0.4319,True,7,7,0.27,ok,5.9485,21.33,ok,5.9486,21.33,"A: same grid, elevations differ <= 5 cm",0.0001,0.0,0.0919,0.0919
+7533,4269,True,3.0855e-05,3.0855e-05,True,float32,float32,zstd,zstd,2.8,2.8,0.0173,0.753,True,4,4,0.31,ok,6.7012,22.11,ok,6.7012,22.11,"A: same grid, elevations differ <= 5 cm",0.0,0.0,0.0,0.0
+7536,4269,True,3.0863e-05,3.0863e-05,True,float32,float32,zstd,zstd,3.57,3.57,0.0394,0.7322,True,8,8,0.3,ok,7.2504,24.61,ok,7.2506,24.61,"A: same grid, elevations differ <= 5 cm",0.0002,0.0,0.0121,0.0121
+7552,4269,True,3.0886e-05,3.0886e-05,True,float32,float32,zstd,zstd,1.01,1.01,0.0011,0.2286,True,1,1,0.21,ok,1.2465,4.52,ok,1.2465,4.52,"A: same grid, elevations differ <= 5 cm",0.0,0.0,0.0283,0.0283
+8388,4269,True,3.0867e-05,3.0867e-05,True,float32,float32,zstd,zstd,2.39,2.39,0.0084,0.8248,True,6,6,0.2,ok,2.702,10.18,ok,2.7007,10.18,"A: same grid, elevations differ <= 5 cm",0.0013,0.0,0.0013,0.0013
+8547,26917,True,1.000309308,1.000308039,False,float32,float32,zstd,zstd,10.98,10.98,,,,1,1,0.28,ok,0.317,8.23,ok,0.3146,8.22,"C: DEM grid shifted, same flowline",0.0024,0.01,0.0115,0.0115
+8549,4269,True,3.0872e-05,3.0872e-05,True,float32,float32,zstd,zstd,1.25,1.25,0.0028,0.6128,True,2,2,0.24,negative_delta_wse,,,negative_delta_wse,,,"A: same grid, elevations differ <= 5 cm",,,0.0003,0.0003
+8550,26917,True,0.999883992,0.999883059,False,float32,float32,zstd,zstd,18.51,18.51,,,,1,1,0.32,ok,0.9893,7.62,ok,0.989,7.62,"C: DEM grid shifted, same flowline",0.0003,0.0,0.0392,0.0392
+9019,4269,True,3.0866e-05,3.0866e-05,True,float32,float32,zstd,zstd,1.61,1.61,0.0013,0.2774,True,6,6,0.27,ok,11.8435,39.06,ok,11.8437,39.06,"A: same grid, elevations differ <= 5 cm",0.0002,0.0,0.2005,0.2005
+9027,4269,True,3.0875e-05,3.0875e-05,True,float32,float32,zstd,zstd,3.34,3.34,0.0014,0.2874,True,7,7,0.21,ok,4.1283,14.71,ok,4.1283,14.71,"A: same grid, elevations differ <= 5 cm",0.0,0.0,0.0,0.0
+9030,4269,True,3.0872e-05,3.0872e-05,True,float32,float32,zstd,zstd,1.08,1.08,0.0029,0.2807,True,3,3,0.25,ok,3.6913,12.9,ok,3.6912,12.9,"A: same grid, elevations differ <= 5 cm",0.0001,0.0,0.3423,0.2468
+9033,4269,True,3.0852e-05,3.0852e-05,True,float32,float32,zstd,zstd,1.04,1.04,0.0052,0.5817,True,3,3,0.25,ok,3.6286,12.03,ok,3.628,12.02,"A: same grid, elevations differ <= 5 cm",0.0006,0.01,0.1096,0.1097
+10217,4269,True,3.0854e-05,3.0854e-05,True,float32,float32,zstd,zstd,2.45,2.45,0.0046,0.6186,True,1,1,0.27,ok,4.7521,15.82,ok,4.7526,15.82,"A: same grid, elevations differ <= 5 cm",0.0005,0.0,0.0008,0.0001
+11957,4269,True,3.0867e-05,3.0867e-05,True,float32,float32,zstd,zstd,1.02,1.02,0.0022,0.2341,True,1,1,0.24,ok,3.8752,13.4,ok,3.8753,13.4,"A: same grid, elevations differ <= 5 cm",0.0001,0.0,0.0,0.0001
+13512,4269,True,3.0859e-05,3.0859e-05,True,float32,float32,zstd,zstd,1.48,1.48,0.0045,0.4748,True,1,1,0.18,ok,3.1573,11.3,ok,3.1574,11.3,"A: same grid, elevations differ <= 5 cm",0.0001,0.0,0.5023,0.5023
+13965,4269,True,3.0851e-05,3.0851e-05,True,float32,float32,zstd,zstd,0.75,0.75,0.0012,0.2009,True,1,1,0.23,ok,4.2621,14.31,ok,4.262,14.31,"A: same grid, elevations differ <= 5 cm",0.0001,0.0,0.0001,0.0001
+14705,4269,True,3.0858e-05,3.0858e-05,True,float32,float32,zstd,zstd,2.48,2.48,0.0064,0.7378,True,1,1,0.28,ok,2.6854,10.42,ok,2.6854,10.42,"A: same grid, elevations differ <= 5 cm",0.0,0.0,0.5308,0.5645
+14860,4269,True,3.0889e-05,3.0889e-05,True,float32,float32,zstd,zstd,0.96,0.96,0.0021,0.5261,True,4,4,0.21,ok,2.7778,9.5,ok,2.7778,9.5,"A: same grid, elevations differ <= 5 cm",0.0,0.0,0.0001,0.0001
+14862,4269,True,3.0873e-05,3.0874e-05,True,float32,float32,zstd,zstd,1.7,1.7,0.0079,0.6736,True,1,1,0.29,ok,4.9371,16.63,ok,4.9367,16.63,"A: same grid, elevations differ <= 5 cm",0.0004,0.0,0.1261,0.1266
+15021,4269,True,3.0862e-05,3.0862e-05,True,float32,float32,zstd,zstd,2.2,2.2,0.0009,0.1112,True,12,12,0.22,negative_delta_wse,,,negative_delta_wse,,,"A: same grid, elevations differ <= 5 cm",,,0.0411,0.0411
+15022,4269,True,3.0884e-05,3.0884e-05,True,float32,float32,zstd,zstd,0.69,0.69,0.0023,0.4913,True,2,2,0.21,ok,7.3743,24.67,ok,7.3744,24.67,"A: same grid, elevations differ <= 5 cm",0.0001,0.0,0.0,0.0
+15023,4269,True,3.0873e-05,3.0873e-05,True,float32,float32,zstd,zstd,1.43,1.43,0.001,0.1445,True,8,8,0.25,ok,1.6654,6.14,ok,1.6654,6.14,"A: same grid, elevations differ <= 5 cm",0.0,0.0,0.257,0.257
+15400,4269,True,3.0889e-05,3.0889e-05,True,float32,float32,zstd,zstd,1.0,1.0,0.0024,0.503,True,1,1,0.21,ok,4.2181,14.99,ok,4.2179,14.98,"A: same grid, elevations differ <= 5 cm",0.0002,0.01,0.1258,0.1258
+15401,4269,True,3.0857e-05,3.0857e-05,True,float32,float32,zstd,zstd,1.55,1.55,0.0156,0.3877,True,11,11,0.19,ok,0.058,2.1,ok,0.058,2.1,"A: same grid, elevations differ <= 5 cm",0.0,0.0,0.0027,0.0027
+15403,4269,True,3.0849e-05,3.0849e-05,True,float32,float32,zstd,zstd,0.86,0.86,0.0015,0.2403,True,1,1,0.23,ok,0.679,3.81,ok,0.679,3.81,"A: same grid, elevations differ <= 5 cm",0.0,0.0,0.0,0.0087
+15404,4269,True,3.0873e-05,3.0873e-05,True,float32,float32,zstd,zstd,1.7,1.7,0.0091,0.6083,True,2,2,0.18,ok,17.1588,57.07,ok,17.1593,57.08,"A: same grid, elevations differ <= 5 cm",0.0005,0.01,0.0002,0.0002
+15406,4269,True,3.0856e-05,3.0856e-05,True,float32,float32,zstd,zstd,2.11,2.11,0.0021,0.2424,True,8,8,0.24,ok,1.3466,6.58,ok,1.3466,6.58,"A: same grid, elevations differ <= 5 cm",0.0,0.0,0.0,0.0
+15407,4269,True,3.0853e-05,3.0853e-05,True,float32,float32,zstd,zstd,1.29,1.29,0.0017,0.2486,True,1,1,0.23,ok,8.528,28.59,ok,8.528,28.59,"A: same grid, elevations differ <= 5 cm",0.0,0.0,0.0,0.0
+15408,4269,True,3.0853e-05,3.0853e-05,True,float32,float32,zstd,zstd,2.99,2.99,0.0015,0.1717,True,1,1,0.23,ok,1.9081,7.67,ok,1.908,7.67,"A: same grid, elevations differ <= 5 cm",0.0001,0.0,0.0,0.0
+16972,4269,True,3.087e-05,3.087e-05,True,float32,float32,zstd,zstd,2.5,2.5,0.0056,0.3338,True,1,1,0.21,ok,0.1181,1.89,ok,0.1179,1.89,"A: same grid, elevations differ <= 5 cm",0.0002,0.0,0.0214,0.6048
+17312,26917,True,0.999987185,0.999986704,False,float32,float32,zstd,zstd,65.96,65.95,,,,1,1,0.4,ok,0.3219,5.74,ok,0.3217,5.74,"C: DEM grid shifted, same flowline",0.0002,0.0,0.0337,0.0336
+17395,4269,True,3.0877e-05,3.0877e-05,True,float32,float32,zstd,zstd,1.28,1.28,0.0056,0.5613,True,4,4,0.26,ok,2.4479,8.27,ok,2.4479,8.27,"A: same grid, elevations differ <= 5 cm",0.0,0.0,0.1171,0.1173
+17396,4269,True,3.0864e-05,3.0864e-05,True,float32,float32,zstd,zstd,3.54,3.54,0.0061,0.4349,True,5,5,0.26,ok,1.0909,4.29,ok,1.0909,4.29,"A: same grid, elevations differ <= 5 cm",0.0,0.0,0.7949,0.795
+17397,4269,True,3.0855e-05,3.0855e-05,True,float32,float32,zstd,zstd,3.22,3.22,0.0108,0.6574,True,17,17,0.26,ok,0.0206,1.22,ok,0.0207,1.22,"A: same grid, elevations differ <= 5 cm",0.0001,0.0,0.0,0.0
+17399,4269,True,3.0886e-05,3.0886e-05,True,float32,float32,zstd,zstd,0.88,0.88,0.004,0.3913,True,1,1,0.17,ok,0.0755,0.74,ok,0.0755,0.74,"A: same grid, elevations differ <= 5 cm",0.0,0.0,0.0098,0.0518
+17567,4269,True,3.0873e-05,3.0873e-05,True,float32,float32,zstd,zstd,1.32,1.32,0.0024,0.2884,True,1,1,0.24,ok,1.5615,6.51,ok,1.7458,7.11,"A: same grid, elevations differ <= 5 cm",0.1843,0.6,0.1844,0.1844
+17581,4269,True,3.0859e-05,3.0859e-05,True,float32,float32,zstd,zstd,1.01,1.01,0.0049,0.3053,True,2,2,0.19,ok,1.7296,7.48,ok,1.7292,7.48,"A: same grid, elevations differ <= 5 cm",0.0004,0.0,0.0005,0.0004
+17879,4269,True,3.0869e-05,3.0869e-05,True,float32,float32,zstd,zstd,1.83,1.83,0.0018,0.3087,True,1,1,0.26,negative_delta_wse,,,negative_delta_wse,,,"A: same grid, elevations differ <= 5 cm",,,0.0365,0.0361

@@ -1,5 +1,7 @@
 # Parquet switch: the dam table moves from CSV to Parquet
 
+> **Completed plan.** Committed as `b09a2f50` on `fix/uv-dem-mosaic` (2026-11-16) and verified with the 030300 smoke test and the local website check. Moved here from `docs/plans/parquet-switch-README.md` on 2026-12-01. Paths inside command examples are as they were when the plan was written; see [docs/plans/README.md](../README.md) for where documents live now.
+
 Branch: `fix/uv-dem-mosaic`. Written November 2026 by Claude for Caleb Miler.
 
 This README explains what was changed, why, how it was tested, and the exact
@@ -8,8 +10,9 @@ step after reviewing it.
 
 Related files:
 
-- `docs/plans/deferred-fixes-after-parquet.md`: everything recommended but left out of this change (service retries, smaller pipeline fixes, other encoding spots).
-- `docs/plans/uv-run-2-plan.md`: the UV RUN 2 plan these fixes come from.
+- [FW-002 deferred fixes](../future-work/FW-002-deferred-fixes-after-parquet.md) (was `docs/plans/deferred-fixes-after-parquet.md`): everything recommended but left out of this change (service retries, smaller pipeline fixes, other encoding spots).
+- [uv-run-2-plan.md](../uv-run-2-plan.md): the UV RUN 2 plan these fixes come from.
+- [F-001](../findings/F-001-latin1-utf8-csv-blowup.md): the finding this plan fixes.
 
 ---
 
@@ -376,4 +379,4 @@ and records the removal (it stays in the git history). Keep
 - **A `.csv` path is refused** by every script with a message that shows the converter command. Old flag names still work but need a `.parquet` file.
 - **The UV RUN 2 rerun** will use `full-rebuild\dams.parquet`, copied from `data\full_lhd_website.parquet`. The damaged 48.9 GB `full-rebuild\dams.csv` is no longer used (see the deferred-fixes file, section 3).
 - **`frontend\data\full_lhd_website.csv` is no longer updated** by the pipeline; the website reads `data\full_lhd_website.parquet`.
-- **Still to do:** see `docs/plans/deferred-fixes-after-parquet.md`. The service-retry fixes there must be in place before the affected-dams rerun, or it will hit the same NLDI/TNM failures.
+- **Still to do:** see [FW-002](../future-work/FW-002-deferred-fixes-after-parquet.md). The service-retry fixes there must be in place before the affected-dams rerun, or it will hit the same NLDI/TNM failures.

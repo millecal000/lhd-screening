@@ -1,22 +1,42 @@
-# Deferred fixes after the Parquet switch
+# FW-002: Deferred fixes after the Parquet switch
+
+| | |
+| --- | --- |
+| **Status** | Idea (backlog). Sections 1–3 are being planned in detail in the active plan [uv-run-2-plan.md](../uv-run-2-plan.md). |
+| **Added** | 2026-11-16 |
+| **Affects** | Pipeline reliability (NLDI/TNM failures), error reporting, encoding of side files, Parquet follow-ups |
+| **Related findings** | [F-001 latin-1/UTF-8 CSV blow-up](../findings/F-001-latin1-utf8-csv-blowup.md) |
 
 Branch: `fix/uv-dem-mosaic`. Written November 2026.
 
 The branch now stores the master dam table as **`data/full_lhd_website.parquet`**.
 Every pipeline script, utility script and the website read and write that file
 through one module, `backend/lhd_processor/dam_table.py`. That removes the
-latin-1/UTF-8 mismatch that grew `full-rebuild\dams.csv` to 48.9 GB.
+latin-1/UTF-8 mismatch that grew `full-rebuild\dams.csv` to 48.9 GB
+([F-001](../findings/F-001-latin1-utf8-csv-blowup.md)).
 
 Everything below was recommended during the November 2026 full-rebuild analysis
-and the UV RUN 2 plan (`docs/plans/uv-run-2-plan.md`), but it is **not** part of
-the Parquet change. Line numbers are for the branch after the Parquet change.
+and the UV RUN 2 plan ([uv-run-2-plan.md](../uv-run-2-plan.md)), but it is **not**
+part of the Parquet change. Line numbers are for the branch after the Parquet change.
+
+## Contents
+
+- [1. Service failures during the full rebuild (UV RUN 2 fixes 2–4)](#1-service-failures-during-the-full-rebuild-uv-run-2-fixes-24)
+- [2. Smaller pipeline corrections (UV RUN 2 section 7)](#2-smaller-pipeline-corrections-uv-run-2-section-7)
+- [3. Resetting only the affected dams (UV RUN 2 section 8)](#3-resetting-only-the-affected-dams-uv-run-2-section-8)
+- [4. Other encoding spots (not the dam table)](#4-other-encoding-spots-not-the-dam-table)
+- [5. Pre-existing problems found while testing the port](#5-pre-existing-problems-found-while-testing-the-port)
+- [6. Parquet follow-ups](#6-parquet-follow-ups)
+- [7. DEM storage (discussed, not decided)](#7-dem-storage-discussed-not-decided)
+- [8. Open questions (from uv-run-2-plan.md section 12)](#8-open-questions-from-uv-run-2-planmd-section-12)
+- [Revision history](#revision-history)
 
 ---
 
 ## 1. Service failures during the full rebuild (UV RUN 2 fixes 2–4)
 
 These caused most of the wrong or missing results in the full rebuild. Each one
-is designed in detail in `docs/plans/uv-run-2-plan.md`.
+is designed in detail in [uv-run-2-plan.md](../uv-run-2-plan.md).
 
 | # | Problem in the full rebuild | Dams | Fix (plan section) |
 | --- | --- | --- | --- |
@@ -73,7 +93,7 @@ they were left out of the Parquet change.
 
 - **`backend/validate_dam_height_lite.py` (line 56) and `backend/estimate_dam_height_lite.py` (line 1044, only when `--objectids` is not given)** need the column `Dam_Height_GIS_Ft`, which came from the retired ARC pipeline and is not in the current dam table. They stop with `KeyError: 'Dam_Height_GIS_Ft'`, as they would have with the CSV. Decide whether to retire these scripts or compare against `Dam_Height_WSP_Ft` instead.
 - **`backend/arc_archive/*`** (retired ARC pipeline) still defaults to `data/full_lhd_website.csv` and was not ported. These scripts now fail with a clear "not found" message unless given a CSV. Port them or delete them.
-- **Old docs** `docs/plans/full-rebuild-windows-runbook.md` and `docs/plans/lhd-dem-storage-plan.md` still mention the CSV. They describe past runs and were left as they are.
+- **Old docs** [full-rebuild-windows-runbook.md](../completed-plans/full-rebuild-windows-runbook.md) and [lhd-dem-storage-plan.md](../lhd-dem-storage-plan.md) still mention the CSV. They describe past runs and were left as they are.
 
 ## 6. Parquet follow-ups
 
@@ -99,8 +119,15 @@ GeoPackage, SQLite and Parquet are table formats and don't help rasters.
 LERC with a small max error is the realistic option. Test it by rerunning a
 watershed and comparing heights before deciding.
 
-## 8. Open questions (from `uv-run-2-plan.md` section 12)
+## 8. Open questions (from uv-run-2-plan.md section 12)
 
 1. Retry limit: 3 attempts while the service is healthy before giving up on a dam?
 2. Half-flowline candidates: include them all if the dry run finds many?
 3. The 835 dams without `Reach_ID`: fix in a separate task, or before the rerun?
+
+## Revision history
+
+| Date | Change |
+| --- | --- |
+| 2026-11-16 | Created as `docs/plans/deferred-fixes-after-parquet.md`. |
+| 2026-12-01 | Moved to `docs/plans/future-work/FW-002-deferred-fixes-after-parquet.md`. |

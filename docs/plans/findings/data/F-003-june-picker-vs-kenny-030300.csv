@@ -1,0 +1,56 @@
+dam,dem_crs,kenny_height_ft,kenny_csv_dwse_m,dwse_1d310d2a_uv_m,dwse_1d310d2a_archive_m,dwse_1c3c5f29_uv_m,dwse_1c3c5f29_archive_m,reproduces_kenny_within_1cm,conda_archive_status,conda_archive_dwse_m,uv_smoke_status,uv_smoke_dwse_m
+3597,EPSG:4269,18.09,5.3664,5.3708,5.4112,5.3658,5.3664,"1d310d2a, uv inputs; 1c3c5f29, uv inputs; 1c3c5f29, archive inputs",ok,0.0428,ok,0.0408
+3601,EPSG:26917,9.12,2.6583,4.7597,4.705,2.5803,2.5013,none within 1 cm,ok,4.7489,ok,2.8758
+3602,EPSG:4269,17.91,5.4411,7.4677,6.5888,6.3293,5.395,none within 1 cm,negative_delta_wse,,ok,1.1197
+3614,EPSG:4269,20.28,6.0939,3.0176,4.7546,1.6855,3.4265,none within 1 cm,ok,4.0095,negative_delta_wse,
+3616,EPSG:4269,1.71,0.3425,3.5046,1.1989,2.4373,0.3425,"1c3c5f29, archive inputs",negative_delta_wse,,ok,1.4017
+3638,EPSG:4269,7.72,2.1687,2.3426,2.1687,2.3426,2.1687,"1d310d2a, archive inputs; 1c3c5f29, archive inputs",ok,2.0256,ok,2.1916
+3640,EPSG:4269,40.27,12.1579,12.5573,12.6,12.1173,12.1579,"1c3c5f29, archive inputs",ok,0.0233,ok,0.0295
+3694,EPSG:26917,18.25,5.3225,6.8502,6.9136,5.5148,5.591,none within 1 cm,ok,6.8445,ok,4.8001
+3695,EPSG:26917,0.94,0.03,0.2577,0.2591,0.0346,0.0526,"1c3c5f29, uv inputs",ok,0.2338,ok,0.0993
+5009,EPSG:4269,6.29,1.8831,4.9517,2.3388,4.6401,2.0229,none within 1 cm,ok,0.2153,ok,2.9893
+5012,EPSG:4269,40.92,12.3804,13.1156,13.125,12.3767,12.3586,"1c3c5f29, uv inputs",ok,0.0186,ok,0.0084
+5034,EPSG:4269,10.76,3.2242,3.9022,4.1435,3.1637,3.2242,"1c3c5f29, archive inputs",negative_delta_wse,,negative_delta_wse,
+5448,EPSG:26917,9.07,2.6437,3.3756,2.9993,1.2556,0.878,none within 1 cm,ok,4.7489,ok,1.4917
+5458,EPSG:4269,22.98,6.9483,6.9482,7.9326,6.5796,7.5642,"1d310d2a, uv inputs",ok,0.0123,ok,0.0122
+5469,EPSG:4269,29.79,8.9915,9.4665,9.489,8.9893,8.9915,"1c3c5f29, uv inputs; 1c3c5f29, archive inputs",negative_delta_wse,,negative_delta_wse,
+5472,EPSG:4269,17.91,5.4411,7.4677,6.5888,6.3293,5.395,none within 1 cm,ok,4.5171,ok,5.6914
+6325,EPSG:4269,13.88,4.1357,4.3388,4.1539,4.3264,4.1357,"1c3c5f29, archive inputs",ok,0.2923,ok,0.4813
+6326,EPSG:4269,22.68,6.3604,6.3602,6.4521,6.3602,6.4521,"1d310d2a, uv inputs; 1c3c5f29, uv inputs",ok,5.9486,ok,5.9485
+7533,EPSG:4269,21.62,6.55,6.55,6.55,3.125,3.125,"1d310d2a, uv inputs; 1d310d2a, archive inputs",ok,6.7012,ok,6.7012
+7536,EPSG:4269,25.58,7.5441,7.5441,7.532,7.343,7.3309,"1d310d2a, uv inputs",ok,7.2506,ok,7.2504
+7552,EPSG:4269,36.88,11.1106,11.1105,11.1388,11.1105,11.1388,"1d310d2a, uv inputs; 1c3c5f29, uv inputs",ok,1.2465,ok,1.2465
+8388,EPSG:4269,10.18,2.7007,2.702,2.7007,2.702,2.7007,"1d310d2a, uv inputs; 1d310d2a, archive inputs; 1c3c5f29, uv inputs; 1c3c5f29, archive inputs",ok,2.7007,ok,2.702
+8547,EPSG:26917,8.23,0.3176,0.3176,0.3291,0.2146,0.2261,"1d310d2a, uv inputs",ok,0.3146,ok,0.317
+8549,EPSG:4269,8.29,2.4687,2.4684,2.4687,2.4684,2.4687,"1d310d2a, uv inputs; 1d310d2a, archive inputs; 1c3c5f29, uv inputs; 1c3c5f29, archive inputs",negative_delta_wse,,negative_delta_wse,
+8550,EPSG:26917,9.03,1.4191,1.4192,1.4584,1.4192,1.4584,"1d310d2a, uv inputs; 1c3c5f29, uv inputs",ok,0.989,ok,0.9893
+9019,EPSG:4269,52.24,15.8605,15.8605,15.66,14.236,14.0355,"1d310d2a, uv inputs",ok,11.8437,ok,11.8435
+9027,EPSG:4269,20.16,5.7892,5.7892,5.7892,5.7892,5.7892,"1d310d2a, uv inputs; 1d310d2a, archive inputs; 1c3c5f29, uv inputs; 1c3c5f29, archive inputs",ok,4.1283,ok,4.1283
+9030,EPSG:4269,13.46,3.8611,3.8611,4.2034,2.3281,2.5749,"1d310d2a, uv inputs",ok,3.6912,ok,3.6913
+9033,EPSG:4269,19.04,5.7679,5.768,5.8776,5.0698,5.1795,"1d310d2a, uv inputs",ok,3.628,ok,3.6286
+10217,EPSG:4269,27.64,8.3563,8.3555,8.3563,6.1806,6.1805,"1d310d2a, uv inputs; 1d310d2a, archive inputs",ok,4.7526,ok,4.7521
+11957,EPSG:4269,22.63,6.6879,6.6879,6.6879,5.3345,5.3344,"1d310d2a, uv inputs; 1d310d2a, archive inputs",ok,3.8753,ok,3.8752
+13512,EPSG:4269,26.32,7.735,7.7351,8.2374,7.5866,8.0889,"1d310d2a, uv inputs",ok,3.1574,ok,3.1573
+13965,EPSG:4269,27.24,8.2045,8.2044,8.2045,7.5347,7.5346,"1d310d2a, uv inputs; 1d310d2a, archive inputs",ok,4.262,ok,4.2621
+14705,EPSG:4269,29.33,8.4512,8.4512,7.9204,8.3708,7.8063,"1d310d2a, uv inputs",ok,2.6854,ok,2.6854
+14860,EPSG:4269,14.53,4.3121,4.3122,4.3121,4.3122,4.3121,"1d310d2a, uv inputs; 1d310d2a, archive inputs; 1c3c5f29, uv inputs; 1c3c5f29, archive inputs",ok,2.7778,ok,2.7778
+14862,EPSG:4269,35.17,10.5864,10.5865,10.7126,9.0212,9.1478,"1d310d2a, uv inputs",ok,4.9367,ok,4.9371
+15021,EPSG:4269,1.57,0.4345,0.4346,0.4757,0.4346,0.4757,"1d310d2a, uv inputs; 1c3c5f29, uv inputs",negative_delta_wse,,negative_delta_wse,
+15022,EPSG:4269,28.61,8.5744,8.5744,8.5744,8.5744,8.5744,"1d310d2a, uv inputs; 1d310d2a, archive inputs; 1c3c5f29, uv inputs; 1c3c5f29, archive inputs",ok,7.3744,ok,7.3743
+15023,EPSG:4269,14.9,4.3363,4.3363,4.0793,4.3363,4.0793,"1d310d2a, uv inputs; 1c3c5f29, uv inputs",ok,1.6654,ok,1.6654
+15400,EPSG:4269,20.27,5.8283,5.8283,5.9541,4.6543,4.7801,"1d310d2a, uv inputs",ok,4.2179,ok,4.2181
+15401,EPSG:4269,15.15,3.9096,3.9096,3.9069,3.9096,3.9069,"1d310d2a, uv inputs; 1d310d2a, archive inputs; 1c3c5f29, uv inputs; 1c3c5f29, archive inputs",ok,0.058,ok,0.058
+15403,EPSG:4269,7.1,1.6847,1.6847,1.6847,0.6279,0.6366,"1d310d2a, uv inputs; 1d310d2a, archive inputs",ok,0.679,ok,0.679
+15404,EPSG:4269,59.55,17.9124,17.9122,17.9124,14.8463,14.8465,"1d310d2a, uv inputs; 1d310d2a, archive inputs",ok,17.1593,ok,17.1588
+15406,EPSG:4269,10.19,2.4467,2.4467,2.4467,2.4467,2.4467,"1d310d2a, uv inputs; 1d310d2a, archive inputs; 1c3c5f29, uv inputs; 1c3c5f29, archive inputs",ok,1.3466,ok,1.3466
+15407,EPSG:4269,32.68,9.7743,9.7743,9.7743,9.1685,9.1685,"1d310d2a, uv inputs; 1d310d2a, archive inputs",ok,8.528,ok,8.528
+15408,EPSG:4269,50.81,15.0576,15.0576,15.0576,15.0576,15.0576,"1d310d2a, uv inputs; 1d310d2a, archive inputs; 1c3c5f29, uv inputs; 1c3c5f29, archive inputs",ok,1.908,ok,1.9081
+16972,EPSG:4269,16.27,4.4946,4.4945,4.4731,0.7462,0.1414,"1d310d2a, uv inputs",ok,0.1179,ok,0.1181
+17312,EPSG:26917,5.74,0.3221,0.3222,0.2885,0.3187,0.2851,"1d310d2a, uv inputs; 1c3c5f29, uv inputs",ok,0.3217,ok,0.3219
+17395,EPSG:4269,11.04,3.2936,3.2936,3.1765,2.5168,2.3995,"1d310d2a, uv inputs",ok,2.4479,ok,2.4479
+17396,EPSG:4269,17.23,5.037,5.037,5.8319,3.1711,3.9661,"1d310d2a, uv inputs",ok,1.0909,ok,1.0909
+17397,EPSG:4269,3.05,0.2313,0.2313,0.2313,0.2313,0.2313,"1d310d2a, uv inputs; 1d310d2a, archive inputs; 1c3c5f29, uv inputs; 1c3c5f29, archive inputs",ok,0.0207,ok,0.0206
+17399,EPSG:4269,0.77,0.0835,0.0835,0.0737,-0.0118,-0.0636,"1d310d2a, uv inputs; 1d310d2a, archive inputs",ok,0.0755,ok,0.0755
+17567,EPSG:4269,27.19,7.8663,7.6819,7.8663,5.4372,5.6216,"1d310d2a, archive inputs",ok,1.7458,ok,1.5615
+17581,EPSG:4269,12.37,3.2202,3.2207,3.2202,1.7988,1.7984,"1d310d2a, uv inputs; 1d310d2a, archive inputs",ok,1.7292,ok,1.7296
+17879,EPSG:4269,14.41,4.1805,4.1804,4.2169,3.6375,3.6736,"1d310d2a, uv inputs",negative_delta_wse,,negative_delta_wse,

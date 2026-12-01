@@ -1,5 +1,7 @@
 # LHD Pipeline: Full Rebuild on Windows (Runbook)
 
+> **Completed plan.** The full rebuild it describes ran in November 2026 (`lhd-staging\full-rebuild`); its dam-table problem is [F-001](../findings/F-001-latin1-utf8-csv-blowup.md). Moved here from `docs/plans/full-rebuild-windows-runbook.md` on 2026-12-01. Paths inside command examples are as they were when the plan was written; see [docs/plans/README.md](../README.md) for where documents live now.
+
 Written 2026-11-06 for the `eb406-win2` Windows PC; updated the same day after the one-watershed rebuild test and the uv DEM fix. Explains each step of rebuilding every HUC-6 from scratch with **uv**, and why each step is there.
 
 ## Where things stand

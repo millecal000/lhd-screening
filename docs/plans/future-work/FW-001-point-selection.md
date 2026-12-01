@@ -1,54 +1,31 @@
-# Future Work
+# FW-001: Upstream and downstream point selection
 
-Ideas and known problems to work on later in the low-head dam screening
-pipeline. Each idea has its own numbered section; the table of contents and the
-summary table below link to every section.
+| | |
+| --- | --- |
+| **Status** | Idea (backlog) |
+| **Added** | 2026-11-19 |
+| **Affects** | Dam height (`Dam_Height_WSP_Ft`) and danger ranges |
+| **Code** | `backend/screening/wsp.py`, `backend/run_wsp_pipeline.py` (`_process_dam`), `backend/build_trimmed_dems.py` |
+| **Related findings** | [F-002 DEMs in degrees](../findings/F-002-dems-in-degrees.md), [F-003 Kenny's CSV vs the conda archive](../findings/F-003-kenny-csv-vs-conda-archive.md) |
 
 ## Contents
 
-- [How to use this document](#how-to-use-this-document)
-- [Summary of ideas](#summary-of-ideas)
-- [1. Upstream and downstream point selection for the water-surface drop](#1-upstream-and-downstream-point-selection-for-the-water-surface-drop)
-  - [1.1 Why it matters](#11-why-it-matters)
-  - [1.2 How the points are chosen now](#12-how-the-points-are-chosen-now)
-  - [1.3 Examples: dams 15408 and 5012](#13-examples-dams-15408-and-5012)
-  - [1.4 Problems found](#14-problems-found)
-  - [1.5 Ideas for improvement](#15-ideas-for-improvement)
-  - [1.6 Next steps](#16-next-steps)
-- [Template for a new idea](#template-for-a-new-idea)
+- [Summary](#summary)
+- [Why it matters](#why-it-matters)
+- [How the points are chosen now](#how-the-points-are-chosen-now)
+- [Examples: dams 15408 and 5012](#examples-dams-15408-and-5012)
+- [Problems found](#problems-found)
+- [Ideas for improvement](#ideas-for-improvement)
+- [Next steps](#next-steps)
 - [Revision history](#revision-history)
 
-## How to use this document
-
-- **Adding an idea:** copy the [template](#template-for-a-new-idea) to the end of
-  the numbered sections, give it the next number, then add it to the
-  [Contents](#contents) list and the [Summary of ideas](#summary-of-ideas) table.
-- **Links:** GitHub builds each heading's link from its text (lower case,
-  punctuation removed, spaces become `-`). For example, `## 2. Faster DEM
-  downloads` becomes `#2-faster-dem-downloads`. If you rename a heading,
-  update its link in the Contents list.
-- **Images:** put them in `docs/images/future-work/` and link them with a
-  relative path, for example `![Caption](images/future-work/name.jpg)`.
-- **Status values:** `Idea` (not yet planned), `Planned`, `In progress`, `Done`.
-
-## Summary of ideas
-
-| # | Idea | Status | Added | Affects |
-| --- | --- | --- | --- | --- |
-| 1 | [Upstream and downstream point selection for the water-surface drop](#1-upstream-and-downstream-point-selection-for-the-water-surface-drop) | Idea | 2026-11-19 | Dam height (`Dam_Height_WSP_Ft`) and danger ranges |
-
----
-
-## 1. Upstream and downstream point selection for the water-surface drop
-
-**Status:** Idea  **Added:** 2026-11-19  **Code:** `backend/screening/wsp.py`,
-`backend/run_wsp_pipeline.py` (`_process_dam`), `backend/build_trimmed_dems.py`
+## Summary
 
 Future work is needed to improve how the upstream and downstream points are
 chosen along the river, so that the change in water-surface elevation (ΔWSE)
 across each dam, and therefore the dam height, is determined more accurately.
 
-### 1.1 Why it matters
+## Why it matters
 
 The dam height comes from the weir equation:
 
@@ -67,7 +44,7 @@ tailwater depth and crest length for every dam that succeeded in both; where
 their heights differ, the difference comes almost entirely from ΔWSE (H differs
 by at most 0.017 m).
 
-### 1.2 How the points are chosen now
+## How the points are chosen now
 
 1. **Profile.** `sample_dem_along_flowlines` takes every DEM cell that the NHD
    flowline crosses (the dam's reach plus the reach upstream of it, if that
@@ -86,7 +63,7 @@ by at most 0.017 m).
    point. If ΔWSE ≤ 0 the dam is recorded as `negative_delta_wse` and gets no
    height.
 
-### 1.3 Examples: dams 15408 and 5012
+## Examples: dams 15408 and 5012
 
 Both dams are in watershed 030300 (North Carolina). The points below are from
 the uv smoke-test run of November 2026 (`lhd-staging\parquet-smoke`),
@@ -104,23 +81,24 @@ one (U, 175 m upstream) was chosen. Over much of this reach the flowline, and
 so the sampled cells, appears to cut straight across rather than follow the
 curving channel visible in the image.
 
-![Dam 15408: dam location, selected upstream (U) and downstream (D) points, all 100 tested upstream points and the NHD flowline on NAIP imagery](images/future-work/dam_15408_wsp_points.jpg)
+![Dam 15408: dam location, selected upstream (U) and downstream (D) points, all 100 tested upstream points and the NHD flowline on NAIP imagery](images/dam_15408_wsp_points.jpg)
 
 **Dam 5012.** Again the downstream point is the cell beside the dam (3 m away),
 and the flattest of all 82 upstream cells was chosen (91 m upstream). The two
 points differ by less than 1 cm in elevation, so the computed height is
 0.26 ft, while the National Inventory of Dams lists 11 ft.
 
-![Dam 5012: dam location, selected upstream (U) and downstream (D) points, all 82 tested upstream points and the NHD flowline on NAIP imagery](images/future-work/dam_5012_wsp_points.jpg)
+![Dam 5012: dam location, selected upstream (U) and downstream (D) points, all 82 tested upstream points and the NHD flowline on NAIP imagery](images/dam_5012_wsp_points.jpg)
 
 *Imagery: USDA NAIP via USGS The National Map (public domain). Interactive
 versions of these maps, with every tested point's latitude, longitude and
 elevation, are in `lhd-staging\wsp-points\` (`wsp_points_15408_5012.kml` for
 Google Earth, plus one CSV per dam).*
 
-### 1.4 Problems found
+## Problems found
 
-1. **Distances are in degrees when the DEM is in latitude/longitude.** The
+1. **Distances are in degrees when the DEM is in latitude/longitude**
+   (details: [F-002](../findings/F-002-dems-in-degrees.md)). The
    code uses the DEM's own units for distance (`pixel_m = abs(src.transform.a)`
    and the flowline is projected into the DEM's coordinate system). Both
    example DEMs are EPSG:4269, so every "metre" in the method is really a
@@ -135,7 +113,9 @@ Google Earth, plus one CSV per dam).*
 
    DEMs in metres are not affected; for example dam 3601's DEM is UTM zone 17N
    (EPSG:26917) with 1 m cells. The conda archive's DEMs for these two dams
-   are also EPSG:4269, so this is not caused by the move to uv.
+   are also EPSG:4269, so this is not caused by the move to uv. An earlier
+   version of the downstream picker made the opposite error (see
+   [F-003](../findings/F-003-kenny-csv-vs-conda-archive.md)).
 2. **Missing neighbouring reaches.** Both flowline files contain only the
    dam's own reach. The upstream reach named in the result (`upstream_comid`)
    and the downstream reach are not in the file, so the profile stops at the
@@ -150,12 +130,12 @@ Google Earth, plus one CSV per dam).*
    flattest cell, is not recorded in `wsp_result.json`, so these heights look
    as reliable as any other.
 
-### 1.5 Ideas for improvement
+## Ideas for improvement
 
 | Idea | What it fixes | Effort |
 | --- | --- | --- |
 | Measure all distances in metres: reproject geographic DEMs to a projected system (for example the local UTM zone) in `build_trimmed_dems.py`, or compute distances geodesically in `wsp.py`; stop with an error if a DEM is still in degrees | Problem 1, likely the largest effect | Small |
-| Make sure the flowline file contains the upstream and downstream reaches; re-navigate if not (ties in with the NLDI fixes in `docs/plans/deferred-fixes-after-parquet.md`) | Problem 2 | Medium |
+| Make sure the flowline file contains the upstream and downstream reaches; re-navigate if not (ties in with the NLDI fixes in [FW-002](FW-002-deferred-fixes-after-parquet.md)) | Problem 2 | Medium |
 | Sample across the channel instead of along the centreline: at each station, take a short cross-section (about the bankfull width, `owp_tw_bf`) and use its lowest elevation | Problems 3 and 4 | Medium |
 | Smooth the profile (moving median over several cells) before computing slopes; use the median elevation of a short stretch instead of one cell | Problem 4 | Small |
 | Upstream point: look for the pool beyond a minimum distance from the crest (for example a few dam heights or channel widths) so the drawdown curve over the crest is excluded | More reliable pool elevation | Small |
@@ -164,7 +144,7 @@ Google Earth, plus one CSV per dam).*
 | Add quality fields to `wsp_result.json`: DEM coordinate system, cells in each window, whether a fallback was used, snap distance, reaches present | Problem 5; lets the website or analysis filter weak results | Small |
 | Validate against NID heights where they exist (for example 5012: 11 ft) and review a sample of dams on imagery like the maps above | Measures the improvement | Medium |
 
-### 1.6 Next steps
+## Next steps
 
 1. Count how many dams in the full rebuild have DEMs in degrees, and how many
    used the downstream fallback (reading DEM headers and result files only).
@@ -176,34 +156,9 @@ Google Earth, plus one CSV per dam).*
 4. Then work through the remaining ideas, re-checking dams 15408 and 5012 each
    time.
 
----
-
-## Template for a new idea
-
-Copy everything between the lines, replace the parts in angle brackets, and
-add the new section to the [Contents](#contents) and the
-[Summary of ideas](#summary-of-ideas) table.
-
-```markdown
-## <N>. <Short title>
-
-**Status:** Idea  **Added:** <YYYY-MM-DD>  **Code:** <files involved>
-
-<One or two sentences: what should be improved and why.>
-
-### <N>.1 Background
-
-### <N>.2 Evidence or examples
-
-### <N>.3 Ideas for improvement
-
-### <N>.4 Next steps
-```
-
----
-
 ## Revision history
 
 | Date | Change |
 | --- | --- |
-| 2026-11-19 | Document created; section 1 (upstream and downstream point selection) added. |
+| 2026-11-19 | Created as section 1 of `docs/future-work.md`. |
+| 2026-12-01 | Moved to `docs/plans/future-work/FW-001-point-selection.md`; linked to findings F-002 and F-003. |

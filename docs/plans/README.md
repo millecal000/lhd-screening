@@ -76,7 +76,8 @@ Then:
 | Plan | Status | Started | Notes |
 | --- | --- | --- | --- |
 | [uv-run-2-plan.md](uv-run-2-plan.md) | Draft 4, not yet approved | November 2026 | Retries for NLDI/TNM failures and a reset of the 5,806 affected dams. Its section 3 (a UTF-8 CSV helper) is superseded by the Parquet switch. |
-| [uv-vs-conda-full-run-validation.md](uv-vs-conda-full-run-validation.md) | Draft, not yet approved | 2026-12-01 | Compare the full uv run with `D:\lhd-nwm` and explain every difference; follows [F-004](findings/F-004-uv-vs-conda-inputs-030300.md). |
+| [dam-geometry-improvement-plan.md](dam-geometry-improvement-plan.md) | Draft, not yet approved | 2026-12-01 | Trusted test set, then fixes to point selection, units, crest length and fallbacks, then the rerun; covers [FW-001](future-work/FW-001-point-selection.md). |
+| [uv-vs-conda-full-run-validation.md](uv-vs-conda-full-run-validation.md) | Paused until phase 4 of the dam-geometry plan | 2026-12-01 | Compare the full uv run with `D:\lhd-nwm` and explain every difference; follows [F-004](findings/F-004-uv-vs-conda-inputs-030300.md). |
 | [lhd-dem-storage-plan.md](lhd-dem-storage-plan.md) | Not yet sorted | | To be filed by Caleb. |
 
 ## Indexes
